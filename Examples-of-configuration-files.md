@@ -198,6 +198,33 @@ field:
       label: To organisation
 ```
 
+#### Field that is present in form, is also validated, but is not generated in a section. 
+
+```
+field:
+  name: First name
+  handle: accountFirstName
+  type: TextInput
+  form:
+    all:
+      trim: true
+      label: First name
+      required: true
+      mapped: false
+      attr:
+        placeholder: Vul de voornaam in voor de deelnemer
+      constraints:
+        Length:
+          min: 2
+          max: 255
+        NotBlank: ~
+  generator:
+    entity:
+      ignore: true
+    doctrine:
+      ignore: true
+```
+
 ## Section configuration files
 
 ```
